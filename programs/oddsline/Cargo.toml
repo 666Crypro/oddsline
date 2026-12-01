@@ -1,7 +1,7 @@
 [package]
 name = "oddsline"
 version = "0.1.0"
-description = "Created with Anchor"
+description = "Oddsline: perps on prediction-market odds"
 edition.workspace = true
 rust-version.workspace = true
 

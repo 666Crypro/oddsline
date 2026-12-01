@@ -1,0 +1,14 @@
+{
+  "initConfig": "https://explorer.solana.com/tx/4rgbJSxF6A9b2HbXQPAD8va5uaN2gxy2wSmHdt89me1ewtoHQqPYMHcswx7yC7WtBH65JBGkZ5ZGn9Kd4ucbZkBu?cluster=devnet",
+  "createMarkets": [
+    "https://explorer.solana.com/tx/3YVrooXgSxEwW22if61feRJ8MzTbYSqB8mtxCGUZ2afP8WtvAkJ6B1b9TzuQhVJC2RDZqYaZh6qRueeRKu1CyfUY?cluster=devnet",
+    "https://explorer.solana.com/tx/2ZRpt3kAtU67d8Q1tbygF5eaJCs1WsHYkUt7XeeUFEvxu1ypj5zySHpw69S7CweWWVY33K4y95AeyJjPTmBsyuGn?cluster=devnet",
+    "https://explorer.solana.com/tx/3a5EXUDxznrADqJruGgUtiy59wEKBvrUUBACaAG74BcMjwVKA88xiqJJC72nFSxZpdVH11ZfEqsyxZyueKuyKSHD?cluster=devnet",
+    "https://explorer.solana.com/tx/3bGT49Ewq82tcuCc2Eyga6PTgUido5sqRUjwbnmGAyYb76AatP15sdWRmoBDyrReDrp3GZmQqwXJpcqStHvrvvME?cluster=devnet"
+  ],
+  "program": "https://explorer.solana.com/address/DLWcSx1kvZrFyqhyHPSmB1rb2Bpbhyy3SFLMEU6hy8kL?cluster=devnet",
+  "config": "https://explorer.solana.com/address/9XRiyUcHDfPHm8MDxh1dw2yF4k8RQ581FwdKfhjHYohs?cluster=devnet",
+  "usdcMint": "https://explorer.solana.com/address/Hhn7u8dg3oNVBcvbtVeWenk2svKHiCKAjEHeGTpBBpBx?cluster=devnet",
+  "deployProgram": "https://explorer.solana.com/tx/4ibYgp5WqmNdGnWGMTrh9gdgAEzk1ogAmGcbmKv5Dwgg8t8aZQ9HqgAvvjWiDmGhpuJqxLpte9oPXAdABAtaB4bo?cluster=devnet",
+  "programId": "DLWcSx1kvZrFyqhyHPSmB1rb2Bpbhyy3SFLMEU6hy8kL"
+}
