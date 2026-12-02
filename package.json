@@ -5,7 +5,10 @@
   "scripts": {
     "seed": "tsx scripts/seed.ts",
     "bot": "tsx scripts/bot.ts",
-    "status": "tsx scripts/status.ts"
+    "status": "tsx scripts/status.ts",
+    "keeper": "tsx scripts/keeper.ts",
+    "lifecycle": "tsx scripts/lifecycle.ts",
+    "settle-all": "tsx scripts/settle-all.ts"
   },
   "dependencies": {
     "@anchor-lang/core": "1.2.2",

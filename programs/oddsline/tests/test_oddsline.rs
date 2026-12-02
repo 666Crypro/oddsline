@@ -339,6 +339,7 @@ fn price_drop_liquidates_leveraged_long() {
     let whale = e.user(10_000 * USDC);
     let liq = e.user(1 * USDC);
     let m = e.create_market(&lp, 500_000, 30 * DAY, 2 * DAY, 20_000 * USDC, 5_000 * USDC);
+    let eq0 = e.market(&m).equity();
     e.open(&m, &alice, SIDE_YES, 1_000 * USDC, 110 * USDC).unwrap();
     // News: the whale dumps the odds by buying NO.
     e.buy(&m, &whale, SIDE_NO, 8_000 * USDC).unwrap();
@@ -353,6 +354,15 @@ fn price_drop_liquidates_leveraged_long() {
         }
     }
     assert!(liquidated);
+    let mk = e.market(&m);
+    assert_eq!((mk.long_oi, mk.hedge), (0, 0));
+    // The position is closed at the actual hedge-unwind price (the dumped spot), not the lagging
+    // mark. A gap bigger than the margin (here a dump of 40% of pool depth) becomes recorded bad debt:
+    // the vault never loses more than that.
+    let eq1 = mk.equity();
+    println!("vault equity change: {}, recorded bad debt: {}", eq1 - eq0, mk.bad_debt);
+    assert!(mk.bad_debt > 0);
+    assert!(eq0 - eq1 <= mk.bad_debt as i128 + LIQ_MIN_REWARD as i128, "vault lost more than the gap + keeper fee");
     assert!(e.svm.get_account(&e.pos_pda(&m, &alice.pubkey(), SIDE_YES)).map(|a| a.data.is_empty()).unwrap_or(true));
     assert!(e.balance(&e.ata(&liq.pubkey())) > 1 * USDC);
     e.check_invariants(&m);

@@ -10,5 +10,27 @@
   "config": "https://explorer.solana.com/address/9XRiyUcHDfPHm8MDxh1dw2yF4k8RQ581FwdKfhjHYohs?cluster=devnet",
   "usdcMint": "https://explorer.solana.com/address/Hhn7u8dg3oNVBcvbtVeWenk2svKHiCKAjEHeGTpBBpBx?cluster=devnet",
   "deployProgram": "https://explorer.solana.com/tx/4ibYgp5WqmNdGnWGMTrh9gdgAEzk1ogAmGcbmKv5Dwgg8t8aZQ9HqgAvvjWiDmGhpuJqxLpte9oPXAdABAtaB4bo?cluster=devnet",
-  "programId": "DLWcSx1kvZrFyqhyHPSmB1rb2Bpbhyy3SFLMEU6hy8kL"
+  "programId": "DLWcSx1kvZrFyqhyHPSmB1rb2Bpbhyy3SFLMEU6hy8kL",
+  "lifecycle": {
+    "market": "FK2vL8JheKWsAtEsj4F9xtST9fjfEg1kq36kFf2mWmqN",
+    "createMarket": "https://explorer.solana.com/tx/5JqxzrAssyNQ8A5gHZsXLqGej8Cda6ini1jpjR8sfAVdm2QHJkxD7FUFwzx7HxhzfzcnFc1Nf9LmpqjTwSvJT1GV?cluster=devnet",
+    "openLong": "https://explorer.solana.com/tx/3ciNHwmwyfcmt8FTdKPFRkh92DHrRxPW6NjpknCfcuWNXpT7d2JGokqDVHbNT4ZW1RNdu1Wk6NHLLdTMVa8aEAqd?cluster=devnet",
+    "whaleBuyNo": "https://explorer.solana.com/tx/UaokkL7YNgV6AYGKDii4iEwN9f4Tu8CmwoeW7dAMQHejnkp55K43htmR3Fx6DovLYBWB4cHwgaHKPdoyTbjPFAp?cluster=devnet",
+    "poke": "https://explorer.solana.com/tx/2rxu1VgGmpm4dnK9ox8YQrgy9xb7Z7con44dWeGAJvCsecscEPVbVHBLCrdWomRh9CAuNxtrrgy9bEyjymDEkq6T?cluster=devnet",
+    "liquidate": "https://explorer.solana.com/tx/4KkEW8wqLDfgvGLN9tPGxvRsYckYQGN7wq3gpKwWRgDPFgMyC6k8U4o9zMDiVjhqoVnCgjiUd5hgWnnnuPaZcE86?cluster=devnet",
+    "openFullLong": "https://explorer.solana.com/tx/4JUKAR95CAX5TAXRbfphzpqDG9a17MvrntbripHrWQuxVtBiKrQfqK3u1pFeoDo4a9peUM8kW26da3v1ccZKjeNg?cluster=devnet",
+    "spotBuyYes": "https://explorer.solana.com/tx/ANh9jeF11CUXWo4xx74gcZuhgxKCR2mQmqumdm2bNLnmurLJCW1PStqBuGfRuoyUaVEZ1PLWYEnBazase7o8VKH?cluster=devnet",
+    "resolve": "https://explorer.solana.com/tx/3jeuavgZzKJsAPaxQqpzeFqerD6GsAvx37RGBrSPK6AGpXa2ELhQMdBq4pM8X9JAZ3qsfgPuBqTMF5c8MkF1EzG?cluster=devnet",
+    "settle": "https://explorer.solana.com/tx/Ks8Usz37JYEWbxJpZcasQBMVYN9U6Mdy8NaGbHH3RTcT6AeqoDPk46HmuDSovCZBM6zyGGNsTdxV98eFyJ5YWvw?cluster=devnet",
+    "redeem": "https://explorer.solana.com/tx/2xRZdUxdAwsFgXeJ81FnVMFSWjoivexeUjtCEF6ZNMTHCeaFLgx2sZbTRiJK4GETB3UyrZDk2Viu2vW84NVg1AvH?cluster=devnet",
+    "claimPool": "https://explorer.solana.com/tx/2hUuVkf4ycpTDN6mqfn7fKyWNZ6VTcZnqCgy7RwQoBRmSUUUsa86B2bTzoGs8xQy1EYVnJJ9ktKoWRiLpe4TQ11s?cluster=devnet",
+    "vaultCashAfter": "9949870916"
+  },
+  "examples": {
+    "buy": "https://explorer.solana.com/tx/4P9CHrkY9CuiZMJHCqwCukAhxrJLr84QWHCS5HonSdSTMT4yx7e4vsrNzbpGZ8AMM8GgAcK8oqRBzio3NKGFSRaD?cluster=devnet",
+    "openPosition": "https://explorer.solana.com/tx/ii5iPWkseAcLpNumajZRFTXJrtje9UH5Y5U5czv9D519WnpLAjFHwJL3WNzoCd5TUYmpvpV3RdGEPdTgJNJ9CZF?cluster=devnet",
+    "poke": "https://explorer.solana.com/tx/48XDWGs6CYSHUBWV36KLEfjTKTGX9Q2HXxbyD7UEfeCUJ86W26Wo8YMHmgm11wVkXCm2gEmp11LsM7MDQDXdueAc?cluster=devnet",
+    "closePosition": "https://explorer.solana.com/tx/4An7DHnqf4ZhRosrAHMAcBUXb79b4Qea3KaVsrEndiazLZiAFFnqJuRjkPmHS2QCm5vY3z3a35TCxfs4bPxSvciY?cluster=devnet",
+    "sell": "https://explorer.solana.com/tx/NVmK7WWY6rrQeWccuTaaXhRKdHMibVSF6duZVx4MioVBDEuKT1jPJat96auawkbnMRNAgRW4KdAiAU3DuJsjnBd?cluster=devnet"
+  }
 }

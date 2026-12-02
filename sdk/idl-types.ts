@@ -10,7 +10,7 @@ export type Oddsline = {
     "name": "oddsline",
     "version": "0.1.0",
     "spec": "0.1.0",
-    "description": "Created with Anchor"
+    "description": "Oddsline: perps on prediction-market odds"
   },
   "instructions": [
     {

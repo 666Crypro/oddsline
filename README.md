@@ -7,7 +7,8 @@ to 0 or 1 at resolution.
 
 - **Live demo (devnet):** https://666crypro.github.io/oddsline/
 - **Program (devnet):** [`DLWcSx1kvZrFyqhyHPSmB1rb2Bpbhyy3SFLMEU6hy8kL`](https://explorer.solana.com/address/DLWcSx1kvZrFyqhyHPSmB1rb2Bpbhyy3SFLMEU6hy8kL?cluster=devnet)
-- **Example transactions:** [`deploy/devnet.json`](deploy/devnet.json) (deploy, init, markets, buy, sell, open, close, poke, liquidate, resolve, settle)
+- **Example transactions:** [`deploy/devnet.json`](deploy/devnet.json) (deploy, init, markets, buy, sell, open, close, poke, liquidate, resolve, settle, redeem, claim)
+- **Pitch video (2:52):** [`docs/demo.mp4`](docs/demo.mp4)
 
 > Hackathon prototype on **devnet only**. The questions are demo questions, collateral is a
 > mock USDC minted by the program's faucet, and nothing has real value. Not audited.
@@ -85,7 +86,10 @@ YES equals outstanding NO, and the vault's shares equal the net perp skew.
 - `programs/oddsline`: Anchor 1.2 program (`math.rs`, `state.rs`, `instructions.rs`) and LiteSVM tests.
 - `sdk/`: TypeScript helpers (PDAs, margin math, liquidation price) and the IDL.
 - `app/`: Vite + React frontend with wallet-adapter (Phantom, Solflare, any Wallet Standard wallet).
-- `scripts/`: `seed.ts` (config, demo markets, demo traders) and `bot.ts` (scripted devnet activity).
+- `scripts/`: `seed.ts` (config, demo markets, demo traders), `bot.ts` (scripted devnet activity),
+  `keeper.ts` (permissionless keeper: pokes the mark and liquidates under-margined positions),
+  `lifecycle.ts` (end-to-end devnet run: news dump → liquidation → resolve → settle/redeem/claim),
+  `settle-all.ts`, and `publish-pages.sh` (builds the app to the `gh-pages` branch).
 
 ## Run it
 ```bash
@@ -97,6 +101,8 @@ cd app && npm install && npm run dev
 
 # seed your own deployment (keypairs are read from ../.secrets, never from the repo)
 npm install && npm run seed && ITER=20 npm run bot
+npm run keeper        # keep running: jump margin relies on keepers de-levering positions before close
+npm run lifecycle     # ~12-minute end-to-end market on devnet
 ```
 To try the live demo: switch Phantom or Solflare to **Devnet**, get a little devnet SOL from
 faucet.solana.com, click **Get 1,000 mock USDC**, then trade.
@@ -114,6 +120,14 @@ faucet.solana.com, click **Get 1,000 mock USDC**, then trade.
 | `lp_deposit_and_withdraw_at_fair_share` | LP shares priced at equity |
 
 ## Limitations and next steps
+**Unscheduled gaps.** Jump margin handles the *scheduled* gap at resolution. A sudden spot move bigger
+than a position's margin (for example the 40%-of-pool-depth dump in `price_drop_liquidates_leveraged_long`)
+is liquidated at the real unwind price, and the shortfall is recorded on-chain as `bad_debt`, paid by the
+vault from fees and funding. The test asserts the vault never loses more than that recorded gap. Next
+steps: an insurance buffer, and margin that widens with spot-to-mark divergence and realised volatility.
+Opening or closing at a stale mark is not exploitable, because fills use the worse of the mark and the
+hedge's real execution price.
+
 Single resolver per market (next step: optimistic or UMA-style resolution); one position per side per wallet;
 no cross-margin; the history ring holds only 48 points (next step: an indexer); the hedge trades against the
 market's own pool (next step: routing to external venues); and it is not audited.

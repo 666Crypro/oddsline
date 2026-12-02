@@ -25,6 +25,8 @@ pub const MAX_MARK_MOVE: u64 = 20_000;
 pub const FUNDING_PPM_PER_HOUR: u128 = 2_000;
 /// Liquidation penalty, bps of jump risk; half to the liquidator, half to the vault.
 pub const LIQ_PENALTY_BPS: u64 = 500;
+/// Minimum keeper reward (paid by the vault if the position has no equity left): 1 mUSDC.
+pub const LIQ_MIN_REWARD: u64 = 1_000_000;
 /// Open interest cap: total (long+short) jump risk <= OI_CAP_X * vault equity.
 pub const OI_CAP_X: u128 = 5;
 pub const MAX_QUESTION_LEN: usize = 120;

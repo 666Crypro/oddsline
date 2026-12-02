@@ -80,15 +80,18 @@ export default function App() {
   const [tick, setTick] = useState(0);
 
   const refresh = useCallback(() => setTick((t) => t + 1), []);
-  useEffect(() => { const i = setInterval(refresh, 12_000); return () => clearInterval(i); }, [refresh]);
+  useEffect(() => { const i = setInterval(refresh, 20_000); return () => clearInterval(i); }, [refresh]);
+  const [rpcBusy, setRpcBusy] = useState(false);
   useEffect(() => {
     prog.account.market.all().then((all) => {
       const rows = all.map((a) => ({ key: a.publicKey, m: a.account })).sort((a, b) => n(a.m.id) - n(b.m.id));
       setMarkets(rows);
       if (!sel && rows.length) setSel(rows[0].key.toBase58());
-    }).catch((e) => setStatus({ msg: `RPC error: ${String(e)}`, err: true }));
+      setRpcBusy(false);
+    }).catch(() => setRpcBusy(true)); // keep the last data; public devnet RPC sometimes rate-limits
     if (wallet) {
-      connection.getTokenAccountBalance(sdk.ata(wallet.publicKey)).then((b) => setUsdc(Number(b.value.amount))).catch(() => setUsdc(0));
+      connection.getTokenAccountBalance(sdk.ata(wallet.publicKey)).then((b) => setUsdc(Number(b.value.amount)))
+        .catch((e) => { if (/could not find account|Invalid param/i.test(String(e))) setUsdc(0); });
       connection.getBalance(wallet.publicKey).then(setSol).catch(() => setSol(null));
     }
   }, [prog, wallet, connection, tick, sel]);
@@ -120,6 +123,7 @@ export default function App() {
           <span className="logo">Oddsline</span>
           <span className="tag">perps on prediction-market odds</span>
           <span className="badge">Solana devnet · demo money only</span>
+          {rpcBusy && <span className="muted small">RPC busy, retrying…</span>}
         </div>
         <div className="hdr-right">
           {wallet && (
@@ -233,7 +237,7 @@ function MarketView({ row, prog, run, tick }: {
               </button>
             ))}
           </div>
-          {tab === "perp" && <PerpTicket m={m} open={open} im={im} mm={mm} onOpen={(side, size, coll, limit) => run(`Open ${side === 0 ? "long" : "short"}`, () =>
+          {tab === "perp" && m.status === 0 && <PerpTicket m={m} open={open} im={im} mm={mm} onOpen={(side, size, coll, limit) => run(`Open ${side === 0 ? "long" : "short"}`, () =>
             prog.methods.openPosition(side, new BN(size), new BN(coll), new BN(limit))
               .accountsPartial({ ...base, position: sdk.positionPda(key, wallet.publicKey, side) }).rpc())} />}
           {tab === "spot" && <SpotTicket open={open} holding={holding}

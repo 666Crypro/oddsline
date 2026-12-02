@@ -627,15 +627,23 @@ pub fn handle_liquidate(ctx: Context<Liquidate>) -> Result<()> {
     let (_, mm) = margin_bps(hazard_bps(t, m.close_ts, m.hazard_window));
     require!(equity * (BPS as i128) < risk as i128 * mm as i128, OddsError::NotLiquidatable);
     remove_oi(m, p);
+    // The trigger uses the manipulation-resistant mark, but the position is closed at the worse of
+    // the mark and the hedge's actual unwind price, so the vault never books a gap between them.
+    let mut exit = price;
     if m.is_open(t) {
-        m.rebalance_hedge()?;
+        let fill = m.rebalance_hedge()?;
+        exit = if is_long { price.min(fill.sell_price(p.size)) } else { price.max(fill.buy_price(p.size)).min(PPM as u64) };
     }
-    let penalty = (equity.max(0) as u64).min((risk as u128 * LIQ_PENALTY_BPS as u128 / BPS) as u64);
-    let reward = penalty / 2;
-    let total = unwind(m, p, price, 0)?; // = max(equity, 0)
+    let eq_exit = p.collateral as i128 + pnl(is_long, p.size, p.entry, exit) - m.funding_owed(p) as i128;
+    let penalty = (eq_exit.max(0) as u64).min((risk as u128 * LIQ_PENALTY_BPS as u128 / BPS) as u64);
+    // keepers always get at least LIQ_MIN_REWARD so bad-debt positions still get closed
+    let reward = (penalty / 2).max(LIQ_MIN_REWARD);
+    let total = unwind(m, p, exit, 0)?; // = max(eq_exit, 0)
     let to_owner = total - penalty;
-    // the vault keeps penalty - reward; unwind already credited `collateral - total`
-    m.lp_cash += penalty - reward;
+    // the vault keeps penalty - reward (or pays the top-up); unwind already credited `collateral - total`
+    let cash = m.lp_cash as i128 + penalty as i128 - reward as i128;
+    require!(cash >= 0, OddsError::InsufficientLiquidity);
+    m.lp_cash = cash as u64;
     emit_trade(m, key, p.owner, 4, p.side, p.size, price, t);
     let m = &ctx.accounts.market;
     push(&ctx.accounts.token_program, &ctx.accounts.vault, &ctx.accounts.liquidator_usdc, m, reward)?;
