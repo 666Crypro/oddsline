@@ -32,5 +32,20 @@
     "poke": "https://explorer.solana.com/tx/48XDWGs6CYSHUBWV36KLEfjTKTGX9Q2HXxbyD7UEfeCUJ86W26Wo8YMHmgm11wVkXCm2gEmp11LsM7MDQDXdueAc?cluster=devnet",
     "closePosition": "https://explorer.solana.com/tx/4An7DHnqf4ZhRosrAHMAcBUXb79b4Qea3KaVsrEndiazLZiAFFnqJuRjkPmHS2QCm5vY3z3a35TCxfs4bPxSvciY?cluster=devnet",
     "sell": "https://explorer.solana.com/tx/NVmK7WWY6rrQeWccuTaaXhRKdHMibVSF6duZVx4MioVBDEuKT1jPJat96auawkbnMRNAgRW4KdAiAU3DuJsjnBd?cluster=devnet"
+  },
+  "lifecycle2": {
+    "market": "CynZ2YAvDBCH31635Lb1jfYvzVakLmFejQxPWoyKDZzZ",
+    "createMarket": "https://explorer.solana.com/tx/48XacJi4ybZArdCt2waMu1GTdneXREf4UB6X4DwK3UX1YR5SVzYPrmVScaajM6FoR344bAgKpyrJLaAy9Rh3Zw2V?cluster=devnet",
+    "openLong": "https://explorer.solana.com/tx/2uPDN5zNQ1bbXwXBA8PxKNDpew4yBaprC1jQzXdUJo1DbYdW12RrFNmAmrqWg9sfHox5XBAEQEUh2pw3f6PKHNZw?cluster=devnet",
+    "whaleBuyNo": "https://explorer.solana.com/tx/5iN2dptsScFwbE3QHv44cV5ZhGUcFsDCpt5AujgsGmErcATzeqjXyzFbkv7gLg5QcqpaNqyq1LSgsAQnKCUv8zNs?cluster=devnet",
+    "poke": "https://explorer.solana.com/tx/5Jr3tWEC33Ragk7oh2wp3r8MXT8wdzb9SXaQk6Gm58EUiz2Vk4DSGzmpGLQjDTBK5URCErFop9fWXbaUS5VcVsQt?cluster=devnet",
+    "liquidate": "https://explorer.solana.com/tx/3QTK39CmCzmjDf7gfLr9318ac43JvcjAGXknWCH5M4U8UA15389RFgkhFE8XYUNavMjmK2aYVvkWokGyLYa31wVU?cluster=devnet",
+    "openFullLong": "https://explorer.solana.com/tx/3gn46f91DbjqMzUtF6g4A8gufWEiKMSg8S6yUHYb4LbpcwgDNS2ykr78q6gKAXGvWp8HpN1xjEGbr4GFGoAV5HkE?cluster=devnet",
+    "spotBuyYes": "https://explorer.solana.com/tx/4Uwa2sLxLiwnDNXGTu6LqAf3JJQGgou82K7DE9mQa25EAFD5txWGP76no4YDVB1sjnwW6ZHDfZ165CB7MsQk5UmH?cluster=devnet",
+    "resolve": "https://explorer.solana.com/tx/kFAeZaPLa9KR3keybdBDYM2nagHdG2TeAkAMapBaKEuYN3zNEAVWVhy1JAFzSRJAa86UdJhdDW78tqVRoXj4Gt7?cluster=devnet",
+    "settle": "https://explorer.solana.com/tx/5Y9eswhgsG4Nc3DcM4U46dEUXgiBpzYE4MiJYMs6a5e9NH4xKFLRdKQ8Y2eTg19EJQwW5WSxCubHLqBC7qxESvsp?cluster=devnet",
+    "redeem": "https://explorer.solana.com/tx/3VZY3yxV7AkaXBHKGQszJh616Z6W7KvHe4QQfmjqenbALYZmCaAsPrjcuZpeye5ztr1kWMynpzckuYjaJkYMAENd?cluster=devnet",
+    "claimPool": "https://explorer.solana.com/tx/2XkDipg9hS52xUhqCnLuDNNWF5eufagFtuLHkrDF96gKEwKwkWJYWHmf4mweUCBoS5gfUknyUr6okGqzZVp2MCqJ?cluster=devnet",
+    "vaultCashAfter": "9922233264"
   }
 }

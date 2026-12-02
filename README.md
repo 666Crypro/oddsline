@@ -119,6 +119,17 @@ faucet.solana.com, click **Get 1,000 mock USDC**, then trade.
 | `resolution_settles_perps_spot_and_lp` | settle at 1.0, redeem 1:1, self-hedged vault ends positive, vault fully drains |
 | `lp_deposit_and_withdraw_at_fair_share` | LP shares priced at equity |
 
+## Devnet end-to-end runs
+
+`npm run lifecycle` creates a short market, opens a 4.2x long, dumps the spot price with a whale NO buy, pokes the mark until the long is liquidatable, liquidates it, then resolves, settles, redeems and claims. All transactions are in [`deploy/devnet.json`](deploy/devnet.json).
+
+| Run | Market | Liquidation | Vault cash after resolution (seeded 10,000 mUSDC) |
+|---|---|---|---|
+| 1 (before the liquidation fix, no keeper running) | `FK2vL8Jh…` | yes | 9,268.95 (bad debt 603.5 from an unliquidated short) |
+| 2 (current program + keeper) | `CynZ2YAv…` | after 4 pokes | 9,922.23 (−0.78%) |
+
+Run 2 is the honest steady-state result: the vault still pays the keeper reward and the gap between mark and unwind price, so LP returns depend on fees and funding outweighing gap risk.
+
 ## Limitations and next steps
 **Unscheduled gaps.** Jump margin handles the *scheduled* gap at resolution. A sudden spot move bigger
 than a position's margin (for example the 40%-of-pool-depth dump in `price_drop_liquidates_leveraged_long`)
